@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TraLive.Core/TraLive.Core.csproj" />
+    <Project Path="src/TraLive/TraLive.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TraLive.Tests/TraLive.Tests.csproj" />
+  </Folder>
+</Solution>
