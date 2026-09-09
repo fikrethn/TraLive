@@ -1,4 +1,4 @@
-# TraLive 0.2
+# TraLive 0.2.1
 
 Windows için yerel ekran çevirisi. Seçilen alan Windows OCR ile okunur, bilgisayardaki CTranslate2 modeliyle çevrilir ve tıklamaları geçiren bir altyazı penceresinde gösterilir. API anahtarı, hesap veya ücretli servis gerekmez.
 
@@ -13,6 +13,16 @@ Windows için yerel ekran çevirisi. Seçilen alan Windows OCR ile okunur, bilgi
 **Diller** ekranı kurulu paketlerin boyutunu gösterir; adını değiştirme, yeniden indirme/güncelleme ve silme işlemlerini içerir. Katalog yenilemesi yeni paket sürümlerini kontrol eder. **Ayarlar** altında arayüz dili, altyazı yazı tipi, boyut, renk, opaklık, konum, tarama aralığı, işleme modu, önbellek ve kısayollar değiştirilebilir. Değişiklikleri Kaydet ile uygula. Çeviri çalışırken yapılandırma kilitlenir.
 
 ## Gereksinimler ve boyut
+
+### GTA 5 ve hareketli altyazılar
+
+Oyunun **Settings → Graphics → Screen Type** ayarını **Windowed Borderless** yap. Exclusive fullscreen, normal masaüstü pencerelerini gizleyebilir; TraLive bu modu oyun içine kod enjekte ederek aşmaz. Çeviri ekranındaki **Oyun oynarken → Oyun altyazısı ayarlarını uygula** seçeneği TraLive için 200 ms tarama, 400 ms metin bekleme, 1200 ms kısa boşluk toleransı ve kaliteli OCR/çeviri ayarını uygular. Oyunun ekran modunu değiştirmez. Alan seçiminde minimap, görev sayacı ve diğer HUD öğelerini dışarıda bırak.
+
+OCR ve çeviri ayrı çalışır; çeviri sürerken yeni altyazılar okunmaya devam eder. Büyüyen yazılar kısa süre bekletilir, en az iki kelimelik örtüşen devamlar birleştirilir. İlgisiz replikler birleştirilmez. Eski bir yazının geç gelen sonucu yenisinin üstüne basılmaz. Metin bekleme ve boşluk toleransı Ayarlar → Performans altında değiştirilebilir. Birbirinden tamamen kopuk parçalar güvenilir biçimde ilişkilendirilemez; uygulama bu durumda eksik kelime uydurmaz.
+
+Çeviri ve küçük menü pencerelerinin üstte kalma sırası, oyun odağı alınmadan yenilenir. Bu, çerçevesiz/pencereli uygulamalar içindir; exclusive fullscreen desteği anlamına gelmez. [Microsoft: fullscreen ve overlay davranışı](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/).
+
+Küçük yazılar OCR öncesinde büyütülür; ince harf çizgilerini silebilen yüksek kontrast işlemi kaldırılmıştır. Kalite modunda daha geniş beam search kullanılır. Yerel model aynı kaldığı için bütün yazım, argo, özel isim veya anlam hatalarının giderildiği iddia edilmez.
 
 - Windows 10 2004+ veya Windows 11, x64. Ayrı Python veya .NET kurulumu gerekmez; çalışma dosyaları dağıtıma dahildir.
 - Kaynak dil için Windows OCR dil paketi gerekir. Eksikse uygulama Windows dil ayarlarına bağlantı gösterir. Çeviri modeli indirmek Windows OCR dil paketini kurmaz.

@@ -27,6 +27,8 @@ public sealed class AppSettings
     public bool DeepLFree { get; set; } = true;
     public CaptureRegion? Region { get; set; }
     public int IntervalMs { get; set; } = 500;
+    public int SubtitleSettleMs { get; set; } = 350;
+    public int SubtitleHoldMs { get; set; } = 900;
     public ProcessingMode ProcessingMode { get; set; } = ProcessingMode.Balanced;
     public bool CacheEnabled { get; set; } = true;
     public int CacheCapacity { get; set; } = 500;
@@ -54,6 +56,8 @@ public sealed class AppSettings
     public void Validate()
     {
         IntervalMs = Math.Clamp(IntervalMs, 100, 5000);
+        SubtitleSettleMs = Math.Clamp(SubtitleSettleMs, 0, 1500);
+        SubtitleHoldMs = Math.Clamp(SubtitleHoldMs, 0, 5000);
         CacheCapacity = Math.Clamp(CacheCapacity, 10, 5000);
         FontSize = double.IsFinite(FontSize) ? Math.Clamp(FontSize, 12, 72) : 26;
         BackgroundOpacity = double.IsFinite(BackgroundOpacity) ? Math.Clamp(BackgroundOpacity, .1, 1) : .86;

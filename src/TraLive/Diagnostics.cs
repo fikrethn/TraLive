@@ -125,6 +125,48 @@ internal static class Diagnostics
             var b = System.Windows.Forms.Screen.PrimaryScreen!.Bounds;
             using var frame = new ScreenCapture().Capture(new(b.X, b.Y, 64, 64, "test")); Assert(frame.Fingerprint.Length == 64, "hash"); return Task.CompletedTask;
         });
+        await Check("Small outlined subtitle OCR on a game-like background", async () =>
+        {
+            using var bitmap = new Bitmap(900, 110, PixelFormat.Format32bppArgb);
+            using (var graphics = Graphics.FromImage(bitmap))
+            {
+                using var gradient = new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(0, 0, 900, 110), Color.FromArgb(36, 65, 49), Color.FromArgb(120, 115, 92), 15);
+                graphics.FillRectangle(gradient, 0, 0, 900, 110);
+                graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using var path = new System.Drawing.Drawing2D.GraphicsPath();
+                using var family = new FontFamily("Arial");
+                path.AddString("Get in the car and drive to the bank.", family, (int)FontStyle.Bold, 22, new PointF(25, 40), StringFormat.GenericDefault);
+                using var outline = new Pen(Color.Black, 3) { LineJoin = System.Drawing.Drawing2D.LineJoin.Round };
+                graphics.DrawPath(outline, path); graphics.FillPath(Brushes.White, path);
+            }
+            using var frame = new BitmapFrame((Bitmap)bitmap.Clone(), "game-subtitle");
+            foreach (var mode in new[] { ProcessingMode.Balanced, ProcessingMode.Quality })
+            {
+                var result = await new WindowsOcrService().RecognizeAsync(frame, "en-US", mode, CancellationToken.None);
+                Assert(TextNormalizer.Normalize(result.Text).Contains("drive to the bank", StringComparison.OrdinalIgnoreCase), "Subtitle OCR: " + result.Text);
+            }
+        });
+        await Check("Overlay restores topmost order without taking focus", async () =>
+        {
+            var overlay = new UI.OverlayWindow();
+            var competing = new System.Windows.Window { Title = "TraLive z-order fixture", Width = 400, Height = 100, ShowActivated = false, Topmost = true };
+            try
+            {
+                overlay.Show("Overlay test", new()); competing.Show();
+                await Task.Delay(800);
+                var handle = new System.Windows.Interop.WindowInteropHelper(overlay).Handle;
+                var other = new System.Windows.Interop.WindowInteropHelper(competing).Handle;
+                var above = Native.GetWindow(other, 3); // GW_HWNDPREV
+                bool found = false;
+                for (int i = 0; i < 100 && above != IntPtr.Zero; i++, above = Native.GetWindow(above, 3)) if (above == handle) { found = true; break; }
+                Assert(found, "Overlay lost its topmost position");
+                var focus = Native.GetForegroundWindow();
+                using var keeper = new TopmostKeeper(overlay); keeper.Raise();
+                Assert(Native.GetForegroundWindow() == focus, "Focus stolen");
+                Assert((Native.GetWindowLong(handle, -20) & 0x08000020) == 0x08000020, "Click-through/no-activate style");
+            }
+            finally { overlay.Close(); competing.Close(); }
+        });
         await Check(modelArchive is null ? "Live capture to OCR to stub to overlay and stop" : "Live capture to OCR to local model to overlay and stop", async () =>
         {
             var label = new System.Windows.Controls.TextBlock { Text = "You need to get out of here.", FontSize = 32, Foreground = System.Windows.Media.Brushes.Black, Background = System.Windows.Media.Brushes.White, Padding = new System.Windows.Thickness(25), VerticalAlignment = System.Windows.VerticalAlignment.Center };

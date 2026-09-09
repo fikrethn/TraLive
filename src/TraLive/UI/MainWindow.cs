@@ -72,6 +72,9 @@ public sealed class MainWindow : Window
     {
         var page = new StackPanel(); var title = Ui.Text(L["Headline"], 30); title.FontWeight = FontWeights.SemiBold; page.Children.Add(title);
         page.Children.Add(Ui.Text(L["Subtitle"], 14, "#617087", new(0, 8, 0, 24)));
+        var game = new Expander { Header = L["GameMode"], Margin = new(0, 0, 0, 18) };
+        var gameContent = new StackPanel { Margin = new(0, 10, 0, 0) }; gameContent.Children.Add(Ui.Text(L["GameHint"], 12, "#617087"));
+        var preset = Ui.Button(L["GamePreset"], _vm.ApplyGamePreset); preset.Margin = new(0, 10, 0, 0); preset.HorizontalAlignment = HorizontalAlignment.Left; Ui.EnableWhenIdle(preset); gameContent.Children.Add(preset); game.Content = gameContent; page.Children.Add(game);
         var languages = new StackPanel(); var choices = Ui.TwoColumns(Ui.Field(L["From"], Ui.Combo(nameof(MainViewModel.SourceLanguage), _vm.TranslationLanguages, true, false)), Ui.Field(L["To"], Ui.Combo(nameof(MainViewModel.TargetLanguage), _vm.TranslationLanguages, true, false)));
         Ui.EnableWhenIdle(choices); languages.Children.Add(choices); languages.Children.Add(Ui.Bound(nameof(MainViewModel.PairStatus), 13, "#52647D"));
         var pivot = Ui.Text(L["ViaEnglish"], 12, "#617087", new(0, 8, 0, 0)); Ui.VisibleWhen(pivot, nameof(MainViewModel.UsesPivot)); languages.Children.Add(pivot);

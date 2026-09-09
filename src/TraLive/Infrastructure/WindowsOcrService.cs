@@ -39,7 +39,8 @@ public sealed class WindowsOcrService : IOcrService
     }
     private static Bitmap Prepare(Bitmap source, ProcessingMode mode)
     {
-        double scale = mode == ProcessingMode.Quality ? 2 : 1;
+        // Small anti-aliased game subtitles benefit from scaling before recognition.
+        double scale = mode switch { ProcessingMode.Quality => 2, ProcessingMode.Balanced => 1.5, _ => 1 };
         scale = Math.Min(scale, (double)OcrEngine.MaxImageDimension / Math.Max(source.Width, source.Height));
         var target = new Bitmap(Math.Max(1, (int)(source.Width * scale)), Math.Max(1, (int)(source.Height * scale)), PixelFormat.Format32bppArgb);
         using var graphics = Graphics.FromImage(target);
@@ -47,7 +48,8 @@ public sealed class WindowsOcrService : IOcrService
         using var attributes = new ImageAttributes();
         if (mode != ProcessingMode.Fast)
         {
-            float c = 1.15f, offset = -.075f;
+            // Preserve faint glyph edges; strong contrast clipping previously removed strokes.
+            float c = 1f, offset = 0f;
             attributes.SetColorMatrix(new ColorMatrix(new[] {
                 new[] {.299f*c,.299f*c,.299f*c,0,0}, new[] {.587f*c,.587f*c,.587f*c,0,0},
                 new[] {.114f*c,.114f*c,.114f*c,0,0}, new[] {0f,0,0,1,0}, new[] {offset,offset,offset,0,1} }));

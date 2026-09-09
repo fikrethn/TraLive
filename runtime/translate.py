@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "2")
@@ -38,21 +39,30 @@ def main():
             text = request["text"]
             if not isinstance(text, str) or len(text) > 10000:
                 raise ValueError("invalid input")
-            # Short OCR segments: sentence boundaries first, bounded token chunks second.
-            sentences = re.split(r"(?<=[.!?。！？])\s+|\n+", text.strip())
-            batches = []
-            for sentence in sentences:
-                tokens = encode(sentence)
-                batches.extend(tokens[i:i+192] for i in range(0, len(tokens), 192))
+            # Keep adjacent subtitle lines and abbreviations in one context.
+            # Bound unusually long input at word boundaries, never in a subword.
+            batches, chunk = [], []
+            for word in text.strip().split():
+                proposed = chunk + [word]
+                if chunk and len(encode(" ".join(proposed))) > 256:
+                    batches.append(encode(" ".join(chunk)))
+                    chunk = [word]
+                else:
+                    chunk = proposed
+            if chunk:
+                batches.append(encode(" ".join(chunk)))
+            beam = {"Fast": 1, "Balanced": 3, "Quality": 5}.get(request.get("quality"), 3)
             results = engine.translate_batch(batches, target_prefix=[[prefix]] * len(batches) if prefix else None,
-                beam_size=3, max_input_length=256, max_decoding_length=384, no_repeat_ngram_size=4)
+                beam_size=beam, max_input_length=0, max_decoding_length=512, replace_unknowns=True)
             outputs = []
             for result in results:
                 tokens = result.hypotheses[0]
                 if prefix and tokens and tokens[0] == prefix:
                     tokens = tokens[1:]
                 outputs.append(decode(tokens))
-            print(json.dumps({"text": " ".join(outputs)}, ensure_ascii=False), flush=True)
+            output = unicodedata.normalize("NFC", " ".join(outputs))
+            output = re.sub(r"\s+([,.;:!?])", r"\1", output)
+            print(json.dumps({"text": output}, ensure_ascii=False), flush=True)
         except Exception:
             print(json.dumps({"error": "LocalTranslationFailed"}), flush=True)
 

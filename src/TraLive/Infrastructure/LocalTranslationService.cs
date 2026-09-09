@@ -23,7 +23,7 @@ public sealed class LocalTranslationService(LanguageModelStore models) : ITransl
             {
                 token.ThrowIfCancellationRequested();
                 EnsureWorker(model.Id);
-                await _process!.StandardInput.WriteLineAsync(JsonSerializer.Serialize(new { text }).AsMemory(), token);
+                await _process!.StandardInput.WriteLineAsync(JsonSerializer.Serialize(new { text, quality = settings.ProcessingMode.ToString() }).AsMemory(), token);
                 await _process.StandardInput.FlushAsync(token);
                 var line = await _process.StandardOutput.ReadLineAsync(token);
                 if (line is null) throw new ServiceException("ModelLoadFailed");

@@ -17,6 +17,7 @@ public sealed class OverlayWindow : Window, IOverlayService
         Topmost = true; ShowInTaskbar = false; ShowActivated = false; SizeToContent = SizeToContent.Height; Width = 820;
         _text = new TextBlock { TextWrapping = TextWrapping.Wrap };
         _card = new Border { Child = _text }; Content = _card;
+        _ = new TopmostKeeper(this);
         SourceInitialized += (_, _) =>
         {
             var handle = new WindowInteropHelper(this).Handle;

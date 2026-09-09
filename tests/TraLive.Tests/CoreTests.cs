@@ -66,7 +66,7 @@ public sealed class PipelineTests
         var capture = new FakeCapture("a"); var ocr = new Ocr("Hello"); var translator = new Translator { FailFirst = true };
         using var cts = new CancellationTokenSource(4500);
         await new TranslationPipeline(capture, ocr, translator, new(), new Log()).RunAsync(Settings(), u => { if (u.Stage == "Translated") cts.Cancel(); }, cts.Token);
-        Assert.Equal(2, translator.Calls); Assert.Equal(2, ocr.Calls);
+        Assert.Equal(2, translator.Calls); Assert.Equal(1, ocr.Calls);
     }
     [Fact] public async Task CancellationStopsInFlightRequestAndDisposesFrame()
     {
@@ -74,7 +74,7 @@ public sealed class PipelineTests
         await new TranslationPipeline(capture, new Ocr("Hello"), translator, new(), new Log()).RunAsync(Settings(), _ => { }, cts.Token);
         Assert.True(translator.Cancelled); Assert.Equal(capture.Calls, capture.Disposed);
     }
-    private static AppSettings Settings() => new() { Region = new(0, 0, 100, 100, "test"), IntervalMs = 100 };
+    private static AppSettings Settings() => new() { Region = new(0, 0, 100, 100, "test"), IntervalMs = 100, SubtitleSettleMs = 0, SubtitleHoldMs = 0 };
     private sealed class FakeCapture(params string[] hashes) : IScreenCaptureService
     {
         public int Calls, Disposed;

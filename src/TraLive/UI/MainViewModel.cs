@@ -198,4 +198,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
         _translated = await _translator.TranslateAsync(TestText, Settings, token); _translator.Reset(); SetStatus("Ready");
     });
     public string TestText { get; set; } = "Hello, welcome to TraLive.";
+    public void ApplyGamePreset()
+    {
+        if (!CanConfigure) return;
+        Settings.IntervalMs = 200; Settings.SubtitleSettleMs = 400; Settings.SubtitleHoldMs = 1200;
+        Settings.ProcessingMode = ProcessingMode.Quality; Settings.ShowFloatingMenu = true;
+        Settings.Position = OverlayPosition.SubtitleRelative; Settings.MaxWidth = 900;
+        Settings.FontSize = 26; Settings.Padding = 16; Settings.CornerRadius = 8;
+        Save();
+    }
 }

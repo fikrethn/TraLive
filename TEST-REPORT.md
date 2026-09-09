@@ -1,4 +1,12 @@
-# TraLive 0.2 doğrulama
+# TraLive 0.2.1 doğrulama
+
+9 Eylül 2026 düzeltmeleri: parçalı altyazı tamponu, OCR/çeviri eşzamanlılığı, eski sonuç eleme, kısa boşluk toleransı, OCR ölçekleme, kelime sınırında model girdisi bölme ve odak almadan z-order yenileme eklendi.
+
+Sonuç: **37/37 birim testi**, **16/16 paketlenmiş uygulama kontrolü** geçti. 0.2.1 taşınabilir sürüm ve Inno Setup paketi derlendi.
+
+Yeni doğrulamalar: büyüyen metin, örtüşen devam, ayrı replikler, rakam değişimi, geçici ve kalıcı kısalmalar, kısa/uzun boşluklar, sürekli yazıda bekleme sınırı; yavaş çeviri sırasında yakalamanın devam etmesi ve eski sonucun gösterilmemesi. Sentetik oyun arka planında küçük beyaz konturlu metin Balanced ve Quality modunda okundu. Overlay, başka bir topmost test penceresinin üzerine geri çıktı; keyboard focus değişmedi, click-through/no-activate stilleri korundu. Gerçek yerel modelle ekran → OCR → çeviri → overlay testi geçti.
+
+GTA 5'in açık olduğu görüldü; kullanıcı önce Fullscreen kullandığını, ardından Windowed Borderless'a geçtiğini bildirdi. Yeni sürüm açıldı ve oyun profili ekranı incelendi. Kullanıcı Esc ile Computer Use kontrolünü durdurduğundan oyun üzerinde canlı görünürlük/altyazı doğrulaması tamamlanmadı; profil düğmesinin uygulandığı doğrulanmadı. Exclusive fullscreen'in düzeltildiği iddia edilmiyor. Kullanıcı belirli bir hatalı cümle hatırlamadığından bire bir kullanıcı örneğiyle karşılaştırma yapılamadı. Aşağıdaki bölüm önceki sürümün doğrulama kaydıdır.
 
 Tarih: 8 Eylül 2026. Yerel Windows x64, .NET SDK 10.0.400.
 

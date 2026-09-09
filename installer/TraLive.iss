@@ -1,4 +1,4 @@
-#define AppVersion "0.2.0"
+#define AppVersion "0.2.1"
 [Setup]
 AppId={{0F408ACB-3E2B-4EFA-A08D-CB66B54E93F6}
 AppName=TraLive
