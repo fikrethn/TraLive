@@ -16,10 +16,6 @@ Windows için yerel ekran çevirisi. Seçilen alan Windows OCR ile okunur, bilgi
 
 ## Gereksinimler ve boyut
 
-### GTA 5 ve hareketli altyazılar
-
-Oyunun **Settings → Graphics → Screen Type** ayarını **Windowed Borderless** yap. Exclusive fullscreen, normal masaüstü pencerelerini gizleyebilir; TraLive bu modu oyun içine kod enjekte ederek aşmaz. Çeviri ekranındaki **Oyun oynarken → Oyun altyazısı ayarlarını uygula** seçeneği TraLive için 200 ms tarama, 400 ms metin bekleme, 1200 ms kısa boşluk toleransı ve kaliteli OCR/çeviri ayarını uygular. Oyunun ekran modunu değiştirmez. Alan seçiminde minimap, görev sayacı ve diğer HUD öğelerini dışarıda bırak.
-
 OCR ve çeviri ayrı çalışır; çeviri sürerken yeni altyazılar okunmaya devam eder. Büyüyen yazılar kısa süre bekletilir, en az iki kelimelik örtüşen devamlar birleştirilir. İlgisiz replikler birleştirilmez. Eski bir yazının geç gelen sonucu yenisinin üstüne basılmaz. Metin bekleme ve boşluk toleransı Ayarlar → Performans altında değiştirilebilir. Birbirinden tamamen kopuk parçalar güvenilir biçimde ilişkilendirilemez; uygulama bu durumda eksik kelime uydurmaz.
 
 Çeviri ve küçük menü pencerelerinin üstte kalma sırası, oyun odağı alınmadan yenilenir. Bu, çerçevesiz/pencereli uygulamalar içindir; exclusive fullscreen desteği anlamına gelmez. [Microsoft: fullscreen ve overlay davranışı](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/).
