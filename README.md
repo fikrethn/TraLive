@@ -1,6 +1,6 @@
-# TraLive 0.2.1
+# TraLive 0.2.1 (BETA)
 
-> **Durum: geliştirme duraklatıldı (9 Eylül 2026).** Yeniden başlarken önce [DEVIR-NOTU.md](DEVIR-NOTU.md) dosyasını oku. Testlerin geçmesi, gerçek oyun deneyiminin kullanıcı tarafından onaylandığı anlamına gelmiyor; çeviri kalitesi ve GTA 5 üzerinde canlı doğrulama hâlâ açık konular.
+> **Durum: Beta sürecinde local çalışmalar sebebiyle hatalar meydana gelebilir.
 
 Windows için yerel ekran çevirisi. Seçilen alan Windows OCR ile okunur, bilgisayardaki CTranslate2 modeliyle çevrilir ve tıklamaları geçiren bir altyazı penceresinde gösterilir. API anahtarı, hesap veya ücretli servis gerekmez.
 
